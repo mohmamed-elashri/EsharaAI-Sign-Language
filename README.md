@@ -11,6 +11,14 @@ Instead of fragile raw-pixel CNNs that break under new backgrounds or lighting, 
 
 ---
 
+## Live Demo
+
+![EsharaAI Bilingual Sign Language Studio Demo](assets/eshara-demo.gif)
+
+🎥 **[Watch / Download Full 720p HD Demo Video (MP4)](assets/eshara-demo.mp4)** — demonstrates real-time 21-point 3D hand-skeleton classification, spelling **"سلام"** in the Arabic Word Builder, held-out test benchmarks across 4 datasets, and live English LTR switching.
+
+---
+
 ## System Architecture
 
 ```mermaid
