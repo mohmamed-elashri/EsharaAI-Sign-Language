@@ -1,0 +1,536 @@
+{
+  "dataset": "eng7mi/arabic-sign-language-landmarks-dataset (CC-BY-SA-4.0)",
+  "splits": {
+    "train": 202957,
+    "val": 25359,
+    "test": 25347
+  },
+  "num_classes": 32,
+  "feature_dim": 88,
+  "params": 326048,
+  "best_val_macro_f1": 0.9876,
+  "test": {
+    "accuracy": 0.9878,
+    "macro_f1": 0.9879,
+    "weighted_f1": 0.9878,
+    "top3_accuracy": 0.9974
+  },
+  "per_source": {
+    "aasl": {
+      "n": 740,
+      "accuracy": 0.9797,
+      "macro_f1": 0.9473
+    },
+    "arasl": {
+      "n": 5098,
+      "accuracy": 0.9688,
+      "macro_f1": 0.9688
+    },
+    "arsl21l": {
+      "n": 1347,
+      "accuracy": 0.9651,
+      "macro_f1": 0.9651
+    },
+    "aslad": {
+      "n": 18162,
+      "accuracy": 0.9952,
+      "macro_f1": 0.9953
+    }
+  },
+  "per_class": [
+    {
+      "id": 0,
+      "ar": "ع",
+      "en": "Ain",
+      "support": 759,
+      "precision": 0.9895,
+      "recall": 0.9947,
+      "f1": 0.9921
+    },
+    {
+      "id": 1,
+      "ar": "ال",
+      "en": "Al",
+      "support": 719,
+      "precision": 0.9945,
+      "recall": 0.9972,
+      "f1": 0.9958
+    },
+    {
+      "id": 2,
+      "ar": "ا",
+      "en": "Alif",
+      "support": 817,
+      "precision": 0.9915,
+      "recall": 0.9963,
+      "f1": 0.9939
+    },
+    {
+      "id": 3,
+      "ar": "ب",
+      "en": "Ba",
+      "support": 608,
+      "precision": 0.9917,
+      "recall": 0.9852,
+      "f1": 0.9884
+    },
+    {
+      "id": 4,
+      "ar": "د",
+      "en": "Dal",
+      "support": 682,
+      "precision": 0.9852,
+      "recall": 0.9765,
+      "f1": 0.9809
+    },
+    {
+      "id": 5,
+      "ar": "ظ",
+      "en": "Za",
+      "support": 794,
+      "precision": 0.9975,
+      "recall": 0.9861,
+      "f1": 0.9918
+    },
+    {
+      "id": 6,
+      "ar": "ض",
+      "en": "Dad",
+      "support": 837,
+      "precision": 0.9739,
+      "recall": 0.9797,
+      "f1": 0.9768
+    },
+    {
+      "id": 7,
+      "ar": "ف",
+      "en": "Fa",
+      "support": 933,
+      "precision": 0.9839,
+      "recall": 0.9839,
+      "f1": 0.9839
+    },
+    {
+      "id": 8,
+      "ar": "ق",
+      "en": "Qaf",
+      "support": 774,
+      "precision": 0.987,
+      "recall": 0.9806,
+      "f1": 0.9838
+    },
+    {
+      "id": 9,
+      "ar": "غ",
+      "en": "Ghain",
+      "support": 838,
+      "precision": 0.994,
+      "recall": 0.9821,
+      "f1": 0.988
+    },
+    {
+      "id": 10,
+      "ar": "ه",
+      "en": "Ha",
+      "support": 874,
+      "precision": 0.9884,
+      "recall": 0.9725,
+      "f1": 0.9804
+    },
+    {
+      "id": 11,
+      "ar": "ح",
+      "en": "Ha (heavy)",
+      "support": 900,
+      "precision": 0.9813,
+      "recall": 0.9889,
+      "f1": 0.9851
+    },
+    {
+      "id": 12,
+      "ar": "ج",
+      "en": "Jeem",
+      "support": 833,
+      "precision": 0.9916,
+      "recall": 0.9868,
+      "f1": 0.9892
+    },
+    {
+      "id": 13,
+      "ar": "ك",
+      "en": "Kaf",
+      "support": 839,
+      "precision": 0.994,
+      "recall": 0.9893,
+      "f1": 0.9916
+    },
+    {
+      "id": 14,
+      "ar": "خ",
+      "en": "Kha",
+      "support": 850,
+      "precision": 0.9847,
+      "recall": 0.9847,
+      "f1": 0.9847
+    },
+    {
+      "id": 15,
+      "ar": "لا",
+      "en": "La (lam-alef)",
+      "support": 782,
+      "precision": 0.9936,
+      "recall": 1.0,
+      "f1": 0.9968
+    },
+    {
+      "id": 16,
+      "ar": "ل",
+      "en": "Lam",
+      "support": 771,
+      "precision": 0.9935,
+      "recall": 0.9948,
+      "f1": 0.9942
+    },
+    {
+      "id": 17,
+      "ar": "م",
+      "en": "Meem",
+      "support": 753,
+      "precision": 0.9933,
+      "recall": 0.9907,
+      "f1": 0.992
+    },
+    {
+      "id": 18,
+      "ar": "ن",
+      "en": "Nun",
+      "support": 801,
+      "precision": 0.9825,
+      "recall": 0.98,
+      "f1": 0.9812
+    },
+    {
+      "id": 19,
+      "ar": "ر",
+      "en": "Ra",
+      "support": 768,
+      "precision": 0.9782,
+      "recall": 0.9935,
+      "f1": 0.9858
+    },
+    {
+      "id": 20,
+      "ar": "ص",
+      "en": "Sad",
+      "support": 816,
+      "precision": 0.9804,
+      "recall": 0.9816,
+      "f1": 0.981
+    },
+    {
+      "id": 21,
+      "ar": "س",
+      "en": "Seen",
+      "support": 678,
+      "precision": 0.9956,
+      "recall": 0.9985,
+      "f1": 0.9971
+    },
+    {
+      "id": 22,
+      "ar": "ش",
+      "en": "Sheen",
+      "support": 745,
+      "precision": 0.9987,
+      "recall": 0.9987,
+      "f1": 0.9987
+    },
+    {
+      "id": 23,
+      "ar": "ط",
+      "en": "Ta",
+      "support": 834,
+      "precision": 0.9928,
+      "recall": 0.9856,
+      "f1": 0.9892
+    },
+    {
+      "id": 24,
+      "ar": "ت",
+      "en": "Ta (soft)",
+      "support": 761,
+      "precision": 0.9857,
+      "recall": 0.9947,
+      "f1": 0.9902
+    },
+    {
+      "id": 25,
+      "ar": "ث",
+      "en": "Tha",
+      "support": 786,
+      "precision": 0.9861,
+      "recall": 0.9962,
+      "f1": 0.9911
+    },
+    {
+      "id": 26,
+      "ar": "ذ",
+      "en": "Thal",
+      "support": 883,
+      "precision": 0.9875,
+      "recall": 0.9864,
+      "f1": 0.987
+    },
+    {
+      "id": 27,
+      "ar": "ة",
+      "en": "Ta marbuta",
+      "support": 894,
+      "precision": 0.9921,
+      "recall": 0.9877,
+      "f1": 0.9899
+    },
+    {
+      "id": 28,
+      "ar": "و",
+      "en": "Waw",
+      "support": 792,
+      "precision": 0.9813,
+      "recall": 0.9962,
+      "f1": 0.9887
+    },
+    {
+      "id": 29,
+      "ar": "ي",
+      "en": "Ya",
+      "support": 853,
+      "precision": 0.9812,
+      "recall": 0.9812,
+      "f1": 0.9812
+    },
+    {
+      "id": 30,
+      "ar": "ى",
+      "en": "Ya (alef maqsura)",
+      "support": 696,
+      "precision": 0.9715,
+      "recall": 0.9799,
+      "f1": 0.9757
+    },
+    {
+      "id": 31,
+      "ar": "ز",
+      "en": "Zay",
+      "support": 677,
+      "precision": 0.9911,
+      "recall": 0.9838,
+      "f1": 0.9874
+    }
+  ],
+  "top_confusions": [
+    {
+      "true_ar": "خ",
+      "true_en": "Kha",
+      "pred_ar": "ح",
+      "pred_en": "Ha (heavy)",
+      "count": 9
+    },
+    {
+      "true_ar": "ص",
+      "true_en": "Sad",
+      "pred_ar": "ض",
+      "pred_en": "Dad",
+      "count": 8
+    },
+    {
+      "true_ar": "ض",
+      "true_en": "Dad",
+      "pred_ar": "ي",
+      "pred_en": "Ya",
+      "count": 8
+    },
+    {
+      "true_ar": "د",
+      "true_en": "Dal",
+      "pred_ar": "ر",
+      "pred_en": "Ra",
+      "count": 7
+    },
+    {
+      "true_ar": "ه",
+      "true_en": "Ha",
+      "pred_ar": "و",
+      "pred_en": "Waw",
+      "count": 7
+    },
+    {
+      "true_ar": "غ",
+      "true_en": "Ghain",
+      "pred_ar": "ى",
+      "pred_en": "Ya (alef maqsura)",
+      "count": 6
+    },
+    {
+      "true_ar": "ى",
+      "true_en": "Ya (alef maqsura)",
+      "pred_ar": "ي",
+      "pred_en": "Ya",
+      "count": 6
+    },
+    {
+      "true_ar": "ي",
+      "true_en": "Ya",
+      "pred_ar": "ض",
+      "pred_en": "Dad",
+      "count": 6
+    },
+    {
+      "true_ar": "ك",
+      "true_en": "Kaf",
+      "pred_ar": "ث",
+      "pred_en": "Tha",
+      "count": 6
+    },
+    {
+      "true_ar": "ف",
+      "true_en": "Fa",
+      "pred_ar": "ص",
+      "pred_en": "Sad",
+      "count": 5
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6704,
+      "val_acc": 0.9465,
+      "val_macro_f1": 0.947
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5322,
+      "val_acc": 0.96,
+      "val_macro_f1": 0.9604
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5,
+      "val_acc": 0.9652,
+      "val_macro_f1": 0.9655
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4782,
+      "val_acc": 0.9675,
+      "val_macro_f1": 0.9679
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4641,
+      "val_acc": 0.9737,
+      "val_macro_f1": 0.9739
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4526,
+      "val_acc": 0.9755,
+      "val_macro_f1": 0.9758
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4438,
+      "val_acc": 0.9784,
+      "val_macro_f1": 0.9786
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4366,
+      "val_acc": 0.9776,
+      "val_macro_f1": 0.9777
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4295,
+      "val_acc": 0.9797,
+      "val_macro_f1": 0.9799
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4241,
+      "val_acc": 0.9802,
+      "val_macro_f1": 0.9805
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.4181,
+      "val_acc": 0.9817,
+      "val_macro_f1": 0.9818
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.4137,
+      "val_acc": 0.9838,
+      "val_macro_f1": 0.984
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.4092,
+      "val_acc": 0.9837,
+      "val_macro_f1": 0.9838
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.4051,
+      "val_acc": 0.9847,
+      "val_macro_f1": 0.9849
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.401,
+      "val_acc": 0.9854,
+      "val_macro_f1": 0.9856
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.3979,
+      "val_acc": 0.9857,
+      "val_macro_f1": 0.9859
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.3956,
+      "val_acc": 0.9868,
+      "val_macro_f1": 0.9869
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.3929,
+      "val_acc": 0.9873,
+      "val_macro_f1": 0.9874
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.3908,
+      "val_acc": 0.9869,
+      "val_macro_f1": 0.987
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.3898,
+      "val_acc": 0.9874,
+      "val_macro_f1": 0.9875
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.3888,
+      "val_acc": 0.9875,
+      "val_macro_f1": 0.9876
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.3886,
+      "val_acc": 0.9875,
+      "val_macro_f1": 0.9876
+    }
+  ]
+}
