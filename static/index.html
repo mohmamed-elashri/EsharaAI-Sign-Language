@@ -3,301 +3,351 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2926'/><path d='M10 21v-7M14 21V9M18 21v-9M22 21v-6' stroke='%2334d399' stroke-width='2.8' stroke-linecap='round'/></svg>">
-<title>EsharaAI · Arabic & Egyptian Sign Language Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111'/><circle cx='16' cy='16' r='5' fill='%23ffffff'/></svg>">
+<title>Eshara — Sign Language Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
 <style>
 :root{
-  --canvas:#f4f7f6;
-  --surface:#ffffff;
-  --surface-soft:#edf2f0;
-  --viewport:#0d1b1a;
-  --ink:#102120;
-  --muted:#516563;
-  --line:#dce5e2;
-  --primary:#0d6b56;
-  --primary-hover:#095242;
-  --primary-soft:#e3f5ef;
-  --accent:#34d399;
-  --warn:#b45309;
-  --radius-md:14px;
-  --radius-lg:20px;
-  --shadow:0 12px 32px -14px rgba(13,27,26,.12);
-  --font-ar:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
-  --font-en:'Plus Jakarta Sans','IBM Plex Sans Arabic','Segoe UI',sans-serif;
+  --bg:#fafafa;
+  --pane:#ffffff;
+  --subtle:#f4f4f5;
+  --hover:#ececef;
+  --ink:#09090b;
+  --muted:#71717a;
+  --line:#e4e4e7;
+  --line-strong:#d4d4d8;
+  --accent:#111111;
+  --blue:#2563eb;
+  --font-ar:'IBM Plex Sans Arabic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-en:'Inter','IBM Plex Sans Arabic',-apple-system,BlinkMacSystemFont,sans-serif;
 }
 *{box-sizing:border-box}
+html,body{height:100%;margin:0}
 body{
-  margin:0;background:radial-gradient(820px 380px at 85% -120px,#d5efe6 0%,transparent 65%),var(--canvas);
-  color:var(--ink);font:15px/1.6 var(--font-ar);-webkit-font-smoothing:antialiased;
+  background:var(--bg);color:var(--ink);
+  font:14px/1.5 var(--font-ar);
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;overflow:hidden;
 }
 html[lang="en"] body{font-family:var(--font-en)}
 .num{font-variant-numeric:tabular-nums}
 
+/* Top App Shell Bar (52px) */
 header{
-  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  height:52px;flex-shrink:0;background:var(--pane);
+  border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:0 18px;gap:12px;direction:ltr;
 }
-nav{
-  width:min(1180px,94%);margin:auto;height:64px;display:flex;
-  align-items:center;justify-content:space-between;gap:12px;direction:ltr;
+.brand{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.02em;
 }
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
-.brand span{color:var(--primary)}
-.nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.status-pill{
-  display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
-  font-size:12.5px;font-weight:600;background:var(--primary-soft);color:var(--primary);border:1px solid #bce3d5;
+.brand-mark{
+  width:22px;height:22px;border-radius:6px;background:var(--ink);
+  display:grid;place-items:center;
 }
-.status-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--primary)}
-.nav-link{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:8px}
-.nav-link:hover{background:var(--surface-soft);color:var(--ink)}
-button{
-  font:600 13.5px/1.2 inherit;border:1px solid #c6d5d0;background:var(--surface);color:var(--ink);
-  border-radius:10px;padding:9px 14px;min-height:38px;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s;
+.segmented{
+  display:inline-flex;padding:3px;border-radius:9px;
+  background:var(--subtle);border:1px solid var(--line);
 }
-button:hover{border-color:var(--primary);background:var(--surface-soft)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
-.btn-primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
-.btn-soft{background:var(--primary-soft);border-color:#bce3d5;color:var(--primary)}
-.btn-soft:hover{background:#d4eee5}
-.lang-btn{border-radius:999px;padding:6px 13px}
+.seg-btn{
+  border:0;background:transparent;color:var(--muted);
+  padding:5px 14px;border-radius:6px;font:600 12.5px/1.2 inherit;
+  cursor:pointer;min-height:28px;transition:all .14s;
+}
+.seg-btn.active{background:var(--pane);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.seg-btn:hover:not(.active){color:var(--ink)}
 
-main{width:min(1180px,94%);margin:auto;padding:26px 0 64px}
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.hero h1{margin:0 0 6px;font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.02em}
-.hero p{margin:0;color:var(--muted);max-width:62ch}
+.bar-right{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.meta-chip{
+  font-size:12px;font-weight:500;color:var(--muted);
+  padding:4px 9px;border-radius:6px;background:var(--subtle);border:1px solid var(--line);
+}
+.top-link{
+  color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:500;
+  padding:5px 9px;border-radius:6px;
+}
+.top-link:hover{background:var(--subtle);color:var(--ink)}
+.icon-btn{
+  border:1px solid var(--line);background:var(--pane);color:var(--ink);
+  padding:5px 10px;border-radius:7px;font:600 12px/1.2 inherit;cursor:pointer;min-height:28px;
+}
+.icon-btn:hover{background:var(--subtle);border-color:var(--line-strong)}
 
-.studio-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:20px}
-.panel{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
-  padding:20px;box-shadow:var(--shadow);
-}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.panel h2{margin:0;font-size:17px;font-weight:700}
-.sub{margin:3px 0 0;font-size:13px;color:var(--muted)}
+/* Views */
+.view{flex:1;min-height:0;display:none}
+.view.active{display:flex}
 
-/* Camera & Skeleton Canvas */
-.stage{
-  position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;
-  background:radial-gradient(circle at 50% 45%,#153330 0%,var(--viewport) 75%);
-  border:1px solid #1d3c39;
+/* Studio Split App Shell (Fits 100vh) */
+#studioView{flex-direction:row}
+.main-stage{
+  flex:1;min-width:0;display:flex;flex-direction:column;
+  padding:16px 18px;gap:14px;background:var(--bg);
 }
-.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage video{transform:scaleX(-1);opacity:0;transition:opacity .25s}
-.stage.live video{opacity:.9}
-.stage-hud{
-  position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;
-  pointer-events:none;z-index:5;
+.viewport{
+  flex:1;min-height:0;position:relative;border-radius:12px;overflow:hidden;
+  background:var(--pane);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
 }
-.hud-tag{
-  background:rgba(13,27,26,.78);color:#e6f6f0;border:1px solid rgba(52,211,153,.35);
-  padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;backdrop-filter:blur(6px);
-}
-.stage-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.viewport video,.viewport canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.viewport video{transform:scaleX(-1);opacity:0;transition:opacity .2s}
+.viewport.live video{opacity:.92}
 
-/* Prediction Readout */
-.pred-hero{
-  display:flex;align-items:center;gap:18px;padding:16px;border-radius:14px;
-  background:var(--ink);color:#fff;margin-bottom:14px;
+.vp-top{
+  position:absolute;top:12px;inset-inline:12px;z-index:4;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none;
 }
-.pred-glyph{
-  width:76px;height:76px;border-radius:14px;background:rgba(52,211,153,.14);
-  border:1.5px solid rgba(52,211,153,.45);display:grid;place-items:center;
-  font-size:38px;font-weight:700;color:#6ef0c5;flex-shrink:0;
+.vp-pill{
+  background:rgba(255,255,255,.88);backdrop-filter:blur(8px);
+  border:1px solid var(--line);color:var(--ink);
+  padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;
 }
-.pred-meta h3{margin:0;font-size:20px;line-height:1.25}
-.pred-meta small{color:#a8cdc4;font-size:13px}
-.conf-bars{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
-.conf-row{display:grid;grid-template-columns:86px 1fr 54px;align-items:center;gap:10px;font-size:13.5px}
-.conf-track{height:10px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
-.conf-fill{height:100%;background:var(--primary);border-radius:999px;transition:width .2s ease}
-.conf-row:first-child .conf-fill{background:#10b981}
+.vp-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.viewport.live .vp-pill .dot{background:#16a34a}
 
-/* Word Builder */
-.word-box{
-  background:var(--canvas);border:1.5px solid var(--line);border-radius:12px;
-  padding:12px 14px;min-height:60px;font-size:24px;font-weight:700;
-  letter-spacing:.5px;color:var(--ink);margin-bottom:10px;word-break:break-word;
+.vp-dock{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;
+  display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:10px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.06);
 }
-.word-actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line);background:var(--pane);color:var(--ink);
+  padding:7px 13px;border-radius:7px;font:500 13px/1.2 inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .12s,border-color .12s;white-space:nowrap;
+}
+.btn:hover{background:var(--subtle);border-color:var(--line-strong)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn-solid:hover{background:#27272a;border-color:#27272a}
 
-/* 32-Letter Sample Deck */
-.deck-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:12px;
+/* Compact 32-Sign Matrix (16×2, zero text wrapping) */
+.keypad-bar{
+  flex-shrink:0;background:var(--pane);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;
 }
-.sign-key{
-  flex-direction:column;gap:2px;padding:8px 4px;min-height:58px;border-radius:11px;
-  background:var(--canvas);border:1px solid var(--line);
+.keypad-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;font-size:12px;color:var(--muted);font-weight:500;
 }
-.sign-key b{font-size:20px;line-height:1.1}
-.sign-key small{font-size:10.5px;color:var(--muted);font-weight:500}
-.sign-key.active{background:var(--primary);border-color:var(--primary);color:#fff}
-.sign-key.active small{color:#c9f2e3}
+.keypad{
+  display:grid;grid-template-columns:repeat(16,1fr);gap:5px;
+}
+.key{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:7px;height:36px;padding:0;cursor:pointer;
+  font:600 16px/1 inherit;display:grid;place-items:center;
+  transition:all .12s;
+}
+.key:hover{background:var(--hover);border-color:var(--line-strong)}
+.key.active{background:var(--ink);border-color:var(--ink);color:#fff}
 
-/* Benchmarks */
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:var(--canvas);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
-.kpi small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
-.kpi b{font-size:24px;color:var(--primary)}
-.bench-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:start}
-th{background:var(--surface-soft);color:var(--muted);padding:9px 11px;text-align:start;font-weight:700;border-bottom:1px solid var(--line)}
-td{padding:9px 11px;border-bottom:1px solid var(--line)}
+/* Docked Inspector Sidebar (356px) */
+.inspector{
+  width:356px;flex-shrink:0;background:var(--pane);
+  border-inline-start:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:20px;overflow-y:auto;
+}
+.sec-label{font-size:11.5px;font-weight:600;color:var(--muted);margin:0 0 10px;letter-spacing:.01em}
+.readout{
+  display:flex;align-items:center;gap:16px;padding-bottom:16px;
+  border-bottom:1px solid var(--line);margin-bottom:16px;
+}
+.glyph-box{
+  width:68px;height:68px;border-radius:12px;background:var(--subtle);
+  border:1px solid var(--line);display:grid;place-items:center;
+  font-size:34px;font-weight:700;color:var(--ink);flex-shrink:0;
+}
+.readout-meta h2{margin:0;font-size:19px;font-weight:700;line-height:1.25}
+.readout-meta small{color:var(--muted);font-size:12.5px}
+
+.bars{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.bar-item{display:flex;flex-direction:column;gap:5px}
+.bar-top{display:flex;justify-content:space-between;font-size:13px}
+.bar-track{height:5px;border-radius:999px;background:var(--subtle);overflow:hidden}
+.bar-fill{height:100%;background:var(--ink);border-radius:999px;transition:width .18s ease}
+.bar-item:not(:first-child) .bar-fill{background:#a1a1aa}
+
+.composer-block{padding-top:16px;border-top:1px solid var(--line)}
+.word-area{
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:14px;min-height:84px;font-size:24px;font-weight:700;
+  color:var(--ink);margin-bottom:10px;word-break:break-word;
+  display:flex;align-items:center;
+}
+.word-area.empty{font-size:13.5px;font-weight:400;color:var(--muted)}
+.composer-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.composer-actions .full{grid-column:span 2}
+
+/* Benchmarks View */
+#benchView{
+  flex-direction:column;overflow-y:auto;padding:24px;background:var(--bg);
+}
+.bench-inner{width:min(1060px,100%);margin:0 auto}
+.bench-title{margin:0 0 4px;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.bench-sub{margin:0 0 20px;color:var(--muted);font-size:13.5px}
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--pane);border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;margin-bottom:18px;
+}
+.kpi-cell{padding:18px 20px;border-inline-end:1px solid var(--line)}
+.kpi-cell:last-child{border-inline-end:0}
+.kpi-cell small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
+.kpi-cell b{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.bench-tables{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tbl-card{background:var(--pane);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl-card h3{margin:0;padding:12px 16px;font-size:13.5px;font-weight:600;border-bottom:1px solid var(--line);background:var(--subtle)}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:start}
+th{color:var(--muted);font-weight:600;padding:9px 14px;border-bottom:1px solid var(--line);text-align:start}
+td{padding:9px 14px;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 
-@media(max-width:900px){
-  .studio-grid,.bench-grid{grid-template-columns:1fr}
-  .kpi-row{grid-template-columns:repeat(2,1fr)}
+@media(max-width:960px){
+  body{overflow:auto;height:auto}
+  #studioView{flex-direction:column}
+  .viewport{min-height:320px}
+  .inspector{width:100%;border-inline-start:0;border-top:1px solid var(--line)}
+  .keypad{grid-template-columns:repeat(8,1fr)}
+  .kpi-strip,.bench-tables{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .kpi-strip,.bench-tables{grid-template-columns:1fr}
+  .kpi-cell{border-inline-end:0;border-bottom:1px solid var(--line)}
 }
 </style>
 </head>
 <body>
 <header>
-  <nav>
-    <a class="brand" href="/">
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="#0b2926"/>
-        <path d="M10 21v-7M14 21V9M18 21v-9M22 21v-6" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+  <a class="brand" href="/">
+    <span class="brand-mark">
+      <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+        <circle cx="8" cy="8" r="3.2" fill="#fff"/>
       </svg>
-      <span>Eshara<span>AI</span></span>
-    </a>
-    <div class="nav-right">
-      <span class="status-pill"><span class="dot"></span><span id="healthBadge">PyTorch SignResMLP</span></span>
-      <a class="nav-link" href="/docs" target="_blank" rel="noopener">API Docs</a>
-      <button class="lang-btn" id="lang" type="button">English</button>
-    </div>
-  </nav>
-</header>
+    </span>
+    Eshara
+  </a>
 
-<main>
-  <div class="hero">
-    <div>
-      <h1 id="title"></h1>
-      <p id="sub"></p>
-    </div>
+  <div class="segmented" role="tablist">
+    <button class="seg-btn active" id="tabStudio" type="button"></button>
+    <button class="seg-btn" id="tabBench" type="button"></button>
   </div>
 
-  <div class="studio-grid">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <h2 id="camTitle"></h2>
-          <p class="sub" id="camSub"></p>
-        </div>
-      </div>
-      <div class="stage" id="stage">
-        <div class="stage-hud">
-          <span class="hud-tag" id="modeTag"></span>
-          <span class="hud-tag num" dir="ltr" id="latencyTag">— ms</span>
-        </div>
-        <video id="webcam" playsinline muted></video>
-        <canvas id="canvas" width="960" height="600"></canvas>
-      </div>
-      <div class="stage-controls">
-        <button class="btn-primary" id="camBtn" type="button"></button>
-        <button class="btn-soft" id="randomBtn" type="button"></button>
-      </div>
-    </section>
+  <div class="bar-right">
+    <span class="meta-chip num" id="healthBadge">98.78% Acc</span>
+    <a class="top-link" href="/docs" target="_blank" rel="noopener">API</a>
+    <button class="icon-btn" id="lang" type="button">EN</button>
+  </div>
+</header>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2 id="predTitle"></h2>
+<div class="view active" id="studioView">
+  <section class="main-stage">
+    <div class="viewport" id="stage">
+      <div class="vp-top">
+        <span class="vp-pill"><span class="dot"></span><span id="modeTag"></span></span>
+        <span class="vp-pill num" dir="ltr" id="latencyTag">— ms</span>
       </div>
-      <div class="pred-hero">
-        <div class="pred-glyph" id="predGlyph">—</div>
-        <div class="pred-meta">
-          <h3 id="predName">—</h3>
+      <video id="webcam" playsinline muted></video>
+      <canvas id="canvas" width="960" height="600"></canvas>
+      <div class="vp-dock">
+        <button class="btn btn-solid" id="camBtn" type="button"></button>
+        <button class="btn" id="randomBtn" type="button"></button>
+        <button class="btn" id="addLetterBtn" type="button"></button>
+      </div>
+    </div>
+
+    <div class="keypad-bar">
+      <div class="keypad-head">
+        <span id="deckTitle"></span>
+        <span class="num" dir="ltr">32 classes · 25,347 test samples</span>
+      </div>
+      <div class="keypad" id="deckGrid"></div>
+    </div>
+  </section>
+
+  <aside class="inspector">
+    <div>
+      <p class="sec-label" id="predTitle"></p>
+      <div class="readout">
+        <div class="glyph-box" id="predGlyph">—</div>
+        <div class="readout-meta">
+          <h2 id="predName">—</h2>
           <small class="num" dir="ltr" id="predConf">—</small>
         </div>
       </div>
-      <div class="conf-bars" id="confBars"></div>
+      <div class="bars" id="confBars"></div>
+    </div>
 
-      <div class="panel-head" style="margin-top:8px;margin-bottom:8px">
-        <h2 id="wordTitle"></h2>
+    <div class="composer-block">
+      <p class="sec-label" id="wordTitle"></p>
+      <div class="word-area empty" id="wordBox" dir="rtl"></div>
+      <div class="composer-actions">
+        <button class="btn" id="spaceBtn" type="button"></button>
+        <button class="btn" id="backBtn" type="button"></button>
+        <button class="btn" id="clearBtn" type="button"></button>
+        <button class="btn btn-solid" id="speakBtn" type="button"></button>
       </div>
-      <div class="word-box" id="wordBox" dir="rtl"></div>
-      <div class="word-actions">
-        <button class="btn-soft" id="addLetterBtn" type="button"></button>
-        <button id="spaceBtn" type="button"></button>
-        <button id="backBtn" type="button"></button>
-        <button id="clearBtn" type="button"></button>
-        <button class="btn-primary" id="speakBtn" type="button"></button>
-      </div>
-    </section>
+    </div>
+  </aside>
+</div>
+
+<div class="view" id="benchView">
+  <div class="bench-inner">
+    <h1 class="bench-title" id="evalTitle"></h1>
+    <p class="bench-sub" id="evalSub"></p>
+    <div class="kpi-strip" id="kpiRow"></div>
+    <div class="bench-tables">
+      <div class="tbl-card"><h3 id="srcTitle"></h3><table id="srcTable"></table></div>
+      <div class="tbl-card"><h3 id="confTitle"></h3><table id="confTable"></table></div>
+    </div>
   </div>
-
-  <section class="panel" style="margin-bottom:20px">
-    <div class="panel-head">
-      <div>
-        <h2 id="deckTitle"></h2>
-        <p class="sub" id="deckSub"></p>
-      </div>
-    </div>
-    <div class="deck-grid" id="deckGrid"></div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div>
-        <h2 id="evalTitle"></h2>
-        <p class="sub" id="evalSub"></p>
-      </div>
-    </div>
-    <div class="kpi-row" id="kpiRow"></div>
-    <div class="bench-grid">
-      <div>
-        <h3 style="margin:0 0 8px;font-size:15px" id="srcTitle"></h3>
-        <div class="scroll"><table id="srcTable"></table></div>
-      </div>
-      <div>
-        <h3 style="margin:0 0 8px;font-size:15px" id="confTitle"></h3>
-        <div class="scroll"><table id="confTable"></table></div>
-      </div>
-    </div>
-  </section>
-</main>
+</div>
 
 <script>
 const $=id=>document.getElementById(id), t=(a,b)=>ar?a:b
 let ar=true, samples=[], connections=[], metricsData=null, currentPred=null, wordText='', liveMode=false, camInstance=null, handsInstance=null, lastReq=0, activeSampleId=null
-
 const CONNECTIONS_FALLBACK=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[0,9],[9,10],[10,11],[11,12],[0,13],[13,14],[14,15],[15,16],[0,17],[17,18],[18,19],[19,20],[5,9],[9,13],[13,17]]
+
+function setTab(which){
+  $('studioView').classList.toggle('active',which==='studio')
+  $('benchView').classList.toggle('active',which==='bench')
+  $('tabStudio').classList.toggle('active',which==='studio')
+  $('tabBench').classList.toggle('active',which==='bench')
+}
+$('tabStudio').onclick=()=>setTab('studio')
+$('tabBench').onclick=()=>setTab('bench')
 
 function ui(){
   document.documentElement.dir=ar?'rtl':'ltr'
   document.documentElement.lang=ar?'ar':'en'
   const copy={
-    lang:['English','عربي'],
-    title:['ترجمة لغة الإشارة العربية والمصرية بالذكاء الاصطناعي','Arabic & Egyptian Sign Language Recognition'],
-    sub:['نموذج PyTorch مدرّب على 253 ألف عينة حقيقية من نقاط اليد (32 حرفًا عربيًا) يعمل في الوقت الحقيقي بالكاميرا أو عبر عينات الاختبار التفاعلية.','Real-time 32-class Arabic Sign Language recognition powered by MediaPipe 3D hand landmarks and a PyTorch Residual MLP trained on 253K real samples.'],
-    camTitle:['منصة تتبّع اليد (21 نقطة ثلاثية الأبعاد)','Hand Landmark Viewport (21 3D Keypoints)'],
-    camSub:['جرّب أي حرف من الشبكة بالأسفل فورًا، أو شغّل الكاميرا للترجمة الحية.','Click any Arabic sign below for instant test-set inference, or launch your webcam for live tracking.'],
-    camBtn:[liveMode?'إيقاف الكاميرا':'تشغيل الكاميرا الحية',liveMode?'Stop Webcam':'Start Live Webcam'],
-    randomBtn:['جرّب إشارة عشوائية','Try Random Test Sign'],
-    predTitle:['التنبؤ اللحظي (Top-3)','Real-Time Prediction (Top-3)'],
-    wordTitle:['بناء الجملة العربية والنطق الصوتي','Arabic Word Builder & Speech'],
-    addLetterBtn:['+ أضف الحرف','+ Add Letter'],
+    lang:['EN','ع'],
+    tabStudio:['الاستوديو','Studio'],
+    tabBench:['النتائج والتقييم','Benchmarks'],
+    camBtn:[liveMode?'إيقاف الكاميرا':'تشغيل الكاميرا',liveMode?'Stop Webcam':'Start Webcam'],
+    randomBtn:['عينة عشوائية','Random Sign'],
+    addLetterBtn:['+ أضف الحرف','+ Add Sign'],
+    deckTitle:['عينات الاختبار الحقيقية (32 إشارة)','Held-Out Test Signs (32 Classes)'],
+    predTitle:['التنبؤ اللحظي (PyTorch SignResMLP)','Real-Time Inference (PyTorch SignResMLP)'],
+    wordTitle:['تجميع الجملة العربية','Arabic Word Composer'],
     spaceBtn:['مسافة','Space'],
     backBtn:['حذف','Backspace'],
     clearBtn:['مسح','Clear'],
-    speakBtn:['🔊 نطق بالعربية','🔊 Speak Arabic'],
-    deckTitle:['لوحة اختبار الـ 32 حرفًا (عينات حقيقية من مجموعة الاختبار)','32-Sign Interactive Test Deck (Real Held-Out Test Landmarks)'],
-    deckSub:['كل زر يعرض هيكل يد حقيقي من مجموعة الاختبار (25,347 عينة) ويرسله حيًّا لنموذج PyTorch عبر FastAPI.','Each button loads a real held-out test hand skeleton and runs live inference through the FastAPI PyTorch endpoint.'],
-    evalTitle:['تقييم النموذج على مجموعة الاختبار المحجوزة','Held-Out Test Evaluation (n = 25,347)'],
-    evalSub:['نتائج حقيقية على split الاختبار الرسمي عبر 4 مصادر بيانات مختلفة (بدون تسريب بيانات).','Unseen official test-split metrics across all 4 Arabic Sign Language dataset sources.'],
+    speakBtn:['نطق صوتي','Speak (ar-EG)'],
+    evalTitle:['تقييم مجموعة الاختبار المحجوزة','Held-Out Test Evaluation'],
+    evalSub:['مقاييس حقيقية على 25,347 عينة اختبار رسمية عبر 4 مصادر بيانات للغة الإشارة العربية.','Official unseen test-split metrics (n = 25,347) across 4 Arabic Sign Language datasets.'],
     srcTitle:['الدقة حسب مصدر البيانات','Accuracy by Dataset Source'],
-    confTitle:['أكثر الحروف تشابهًا (Top Confusions)','Most Frequent Confusions']
+    confTitle:['أكثر الحروف تشابهًا','Top Confusion Pairs']
   }
   for(const [k,v] of Object.entries(copy)){const el=$(k);if(el)el.textContent=t(...v)}
-  $('modeTag').textContent=liveMode?t('كاميرا حية • MediaPipe','Live Webcam • MediaPipe'):t('محاكاة هيكل يد حقيقي','Real Test-Set Hand Skeleton')
+  $('modeTag').textContent=liveMode?t('كاميرا حية · MediaPipe','Live Webcam · MediaPipe'):t('هيكل يد ثلاثي الأبعاد','3D Hand Skeleton')
   if(metricsData)renderMetrics()
   if(currentPred)renderPrediction(currentPred)
 }
@@ -312,28 +362,27 @@ function drawSkeleton(landmarks, normalizedSample=true){
     const xs=landmarks.map(p=>p[0]), ys=landmarks.map(p=>p[1])
     const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys)
     const span=Math.max(maxX-minX,maxY-minY,0.15)
-    const scale=(Math.min(canvas.width,canvas.height)*0.66)/span
-    const cx=canvas.width/2, cy=canvas.height/2
+    const scale=(Math.min(canvas.width,canvas.height)*0.56)/span
+    const cx=canvas.width/2, cy=canvas.height*0.47
     const mx=(minX+maxX)/2, my=(minY+maxY)/2
     pts=landmarks.map(p=>[cx+(p[0]-mx)*scale, cy+(p[1]-my)*scale])
   } else {
     pts=landmarks.map(p=>[(1-p.x)*canvas.width, p.y*canvas.height])
   }
-  // Draw bones
-  ctx.strokeStyle='#34d399'
-  ctx.lineWidth=4
+  // Clean architectural vector lines
+  ctx.strokeStyle='#18181b'
+  ctx.lineWidth=3.2
   ctx.lineCap='round'
   for(const [a,b] of edges){
     ctx.beginPath();ctx.moveTo(pts[a][0],pts[a][1]);ctx.lineTo(pts[b][0],pts[b][1]);ctx.stroke()
   }
-  // Draw joints
   for(let i=0;i<pts.length;i++){
     const tip=[4,8,12,16,20].includes(i)
     ctx.beginPath()
-    ctx.arc(pts[i][0],pts[i][1],tip?7:4.5,0,Math.PI*2)
-    ctx.fillStyle=i===0?'#fbbf24':tip?'#a7f3d0':'#ffffff'
+    ctx.arc(pts[i][0],pts[i][1],tip?6.5:i===0?6:4,0,Math.PI*2)
+    ctx.fillStyle=tip?'#2563eb':i===0?'#111111':'#ffffff'
     ctx.fill()
-    ctx.strokeStyle='#0b2926';ctx.lineWidth=2;ctx.stroke()
+    ctx.strokeStyle='#18181b';ctx.lineWidth=2;ctx.stroke()
   }
 }
 
@@ -341,54 +390,51 @@ function renderPrediction(data){
   currentPred=data
   const top=data.prediction
   $('predGlyph').textContent=top.ar
-  $('predName').textContent=`${top.ar}  (${top.en})`
+  $('predName').textContent=`${top.ar} · ${top.en}`
   $('predConf').textContent=`${(top.confidence*100).toFixed(1)}% · ${data.latency_ms} ms`
   $('latencyTag').textContent=`${data.latency_ms} ms`
   $('confBars').innerHTML=data.top_k.map(item=>`
-    <div class="conf-row">
-      <strong>${item.ar} <small style="color:var(--muted)">${item.en}</small></strong>
-      <div class="conf-track"><div class="conf-fill" style="width:${(item.confidence*100).toFixed(1)}%"></div></div>
-      <span class="num" dir="ltr" style="text-align:end;font-weight:700">${(item.confidence*100).toFixed(1)}%</span>
+    <div class="bar-item">
+      <div class="bar-top">
+        <span><b>${item.ar}</b> <small style="color:var(--muted)">${item.en}</small></span>
+        <span class="num" dir="ltr" style="font-weight:600">${(item.confidence*100).toFixed(1)}%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(item.confidence*100).toFixed(1)}%"></div></div>
     </div>`).join('')
 }
 
 async function classifyLandmarks(landmarks, handedness='Right'){
   const r=await fetch('/predict',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
+    method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({landmarks,handedness,top_k:3})
   })
   if(!r.ok)return
-  const data=await r.json()
-  renderPrediction(data)
+  renderPrediction(await r.json())
 }
 
 async function runSample(sample){
   if(liveMode)stopCamera()
   activeSampleId=sample.id
-  document.querySelectorAll('.sign-key').forEach(el=>el.classList.toggle('active',+el.dataset.id===sample.id))
+  document.querySelectorAll('.key').forEach(el=>el.classList.toggle('active',+el.dataset.id===sample.id))
   drawSkeleton(sample.landmarks,true)
   await classifyLandmarks(sample.landmarks,sample.handedness||'Right')
 }
 
 function renderDeck(){
   $('deckGrid').innerHTML=samples.map(s=>`
-    <button type="button" class="sign-key ${activeSampleId===s.id?'active':''}" data-id="${s.id}">
-      <b>${s.ar}</b><small>${s.en}</small>
-    </button>`).join('')
+    <button type="button" class="key ${activeSampleId===s.id?'active':''}" data-id="${s.id}" title="${s.ar} — ${s.en}">${s.ar}</button>`).join('')
 }
 $('deckGrid').onclick=e=>{
-  const b=e.target.closest('.sign-key');if(!b)return
-  const s=samples.find(x=>x.id===+b.dataset.id)
-  if(s)runSample(s)
+  const b=e.target.closest('.key');if(!b)return
+  const s=samples.find(x=>x.id===+b.dataset.id);if(s)runSample(s)
 }
-$('randomBtn').onclick=()=>{
-  if(!samples.length)return
-  runSample(samples[Math.floor(Math.random()*samples.length)])
-}
+$('randomBtn').onclick=()=>{if(samples.length)runSample(samples[Math.floor(Math.random()*samples.length)])}
 
-// Word Builder + Arabic Speech
-function updateWord(){$('wordBox').textContent=wordText||t('اضغط «+ أضف الحرف» لبناء كلمة عربية…','Click "+ Add Letter" to assemble an Arabic word…')}
+function updateWord(){
+  const box=$('wordBox')
+  if(wordText){box.textContent=wordText;box.classList.remove('empty')}
+  else{box.textContent=t('اضغط «+ أضف الحرف» لتجميع جملة عربية…','Click "+ Add Sign" to compose an Arabic word…');box.classList.add('empty')}
+}
 $('addLetterBtn').onclick=()=>{if(currentPred){wordText+=currentPred.prediction.ar;updateWord()}}
 $('spaceBtn').onclick=()=>{wordText+=' ';updateWord()}
 $('backBtn').onclick=()=>{wordText=wordText.slice(0,-1);updateWord()}
@@ -396,15 +442,13 @@ $('clearBtn').onclick=()=>{wordText='';updateWord()}
 $('speakBtn').onclick=()=>{
   const txt=wordText.trim()||(currentPred?currentPred.prediction.ar:'')
   if(!txt||!('speechSynthesis' in window))return
-  const u=new SpeechSynthesisUtterance(txt)
-  u.lang='ar-EG';u.rate=0.95
+  const u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=0.95
   speechSynthesis.cancel();speechSynthesis.speak(u)
 }
 
-// Live MediaPipe Webcam
 async function startCamera(){
   if(typeof Hands==='undefined'||typeof Camera==='undefined'){
-    alert(t('تعذر تحميل مكتبة MediaPipe من الإنترنت. يمكنك تجربة الـ 32 حرفًا التفاعلية بدون إنترنت.','Could not load MediaPipe JS from CDN. You can still test all 32 signs offline using the sample deck.'))
+    alert(t('تعذر تحميل MediaPipe من الإنترنت. يمكنك استخدام عينات الاختبار محليًا.','MediaPipe CDN unavailable. Use the 32-sign deck locally.'))
     return
   }
   liveMode=true;$('stage').classList.add('live');ui()
@@ -417,8 +461,7 @@ async function startCamera(){
       const now=performance.now()
       if(now-lastReq>160){
         lastReq=now
-        const handed=res.multiHandedness?.[0]?.label||'Right'
-        classifyLandmarks(lm.map(p=>[p.x,p.y,p.z]),handed)
+        classifyLandmarks(lm.map(p=>[p.x,p.y,p.z]),res.multiHandedness?.[0]?.label||'Right')
       }
     } else {
       $('canvas').getContext('2d').clearRect(0,0,$('canvas').width,$('canvas').height)
@@ -439,18 +482,15 @@ function stopCamera(){
 $('camBtn').onclick=()=>liveMode?stopCamera():startCamera()
 
 function renderMetrics(){
-  const m=metricsData
-  const pct=x=>(x*100).toFixed(2)+'%'
-  $('healthBadge').textContent=`SignResMLP · ${pct(m.test.accuracy)} Test Acc`
+  const m=metricsData, pct=x=>(x*100).toFixed(2)+'%'
+  $('healthBadge').textContent=`${pct(m.test.accuracy)} Test Acc`
   $('kpiRow').innerHTML=`
-    <div class="kpi"><small>${t('دقة الاختبار (Top-1)','Test Accuracy (Top-1)')}</small><b class="num" dir="ltr">${pct(m.test.accuracy)}</b></div>
-    <div class="kpi"><small>${t('متوسط Macro-F1','Test Macro-F1')}</small><b class="num" dir="ltr">${pct(m.test.macro_f1)}</b></div>
-    <div class="kpi"><small>${t('دقة Top-3','Top-3 Accuracy')}</small><b class="num" dir="ltr">${pct(m.test.top3_accuracy)}</b></div>
-    <div class="kpi"><small>${t('عدد عينات التدريب','Training Samples')}</small><b class="num" dir="ltr">${m.splits.train.toLocaleString()}</b></div>`
-
+    <div class="kpi-cell"><small>${t('دقة الاختبار (Top-1)','Test Accuracy (Top-1)')}</small><b class="num" dir="ltr">${pct(m.test.accuracy)}</b></div>
+    <div class="kpi-cell"><small>${t('متوسط Macro-F1','Test Macro-F1')}</small><b class="num" dir="ltr">${pct(m.test.macro_f1)}</b></div>
+    <div class="kpi-cell"><small>${t('دقة Top-3','Top-3 Accuracy')}</small><b class="num" dir="ltr">${pct(m.test.top3_accuracy)}</b></div>
+    <div class="kpi-cell"><small>${t('عينات التدريب','Training Samples')}</small><b class="num" dir="ltr">${m.splits.train.toLocaleString()}</b></div>`
   $('srcTable').innerHTML=`<thead><tr><th>${t('المصدر','Source')}</th><th>${t('العينات','Samples')}</th><th>${t('الدقة','Accuracy')}</th><th>Macro-F1</th></tr></thead><tbody>`+
     Object.entries(m.per_source).map(([k,v])=>`<tr><td dir="ltr"><b>${k.toUpperCase()}</b></td><td class="num" dir="ltr">${v.n.toLocaleString()}</td><td class="num" dir="ltr">${pct(v.accuracy)}</td><td class="num" dir="ltr">${pct(v.macro_f1)}</td></tr>`).join('')+'</tbody>'
-
   $('confTable').innerHTML=`<thead><tr><th>${t('الحرف الحقيقي','True Sign')}</th><th>${t('التوقع الخاطئ','Predicted')}</th><th>${t('التكرار','Count')}</th></tr></thead><tbody>`+
     m.top_confusions.slice(0,6).map(c=>`<tr><td><b>${c.true_ar}</b> (${c.true_en})</td><td><b>${c.pred_ar}</b> (${c.pred_en})</td><td class="num" dir="ltr">${c.count}</td></tr>`).join('')+'</tbody>'
 }
