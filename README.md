@@ -1,5 +1,6 @@
 # EsharaAI — Arabic & Egyptian Sign Language Recognition
 
+[![CI](https://github.com/mohmamed-elashri/EsharaAI-Sign-Language/actions/workflows/ci.yml/badge.svg)](https://github.com/mohmamed-elashri/EsharaAI-Sign-Language/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.11-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.136-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -22,7 +23,7 @@ Instead of fragile raw-pixel CNNs that break under new backgrounds or lighting, 
 ## System Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Live Webcam (MediaPipe Hands JS)<br/>or 32-Sign Test Deck"] --> B["21 × 3D Hand Landmarks<br/>(x, y, z + handedness)"]
     B --> C["features.py (88-dim)<br/>Wrist-Center + Palm-Scale +<br/>Left/Right Mirror + 15 Angles + 10 Distances"]
     C --> D["SignResMLP (PyTorch)<br/>88 → 256 → 2×ResBlock → 128 → 32"]
